@@ -1,0 +1,358 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resident Profile Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f8fb;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e, #2563eb);
+      color: white;
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .resident-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 4px solid white;
+    }
+
+    .header-info h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin: 6px 6px 0 0;
+    }
+
+    .badge-red {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-orange {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .last-updated {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      border-left: 6px solid #2563eb;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .critical {
+      border-left-color: #dc2626;
+      background: #fff7f7;
+    }
+
+    .warning {
+      border-left-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .success {
+      border-left-color: #16a34a;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .summary-item {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: bold;
+    }
+
+    .handover {
+      display: none;
+      background: #eef6ff;
+      border-left: 6px solid #2563eb;
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 18px;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      header,
+      .grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .resident-photo {
+        width: 130px;
+        height: 130px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      button,
+      .actions {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+
+      .card,
+      header {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+     <img
+  src="https://images.unsplash.com/photo-1546961329-78bef0414d7c?auto=format&fit=crop&w=500&q=80"
+  alt="Fictional elderly female resident"
+  class="resident-photo"
+/>
+
+      <div class="header-info">
+        <h1>Margaret Johnson</h1>
+
+        <div class="info-grid">
+          <p><strong>Date of Birth:</strong> 14 March 1938</p>
+          <p><strong>Room Number:</strong> 24B</p>
+          <p><strong>Doctor:</strong> Dr James Carter</p>
+          <p><strong>Doctor Contact:</strong> 08 8123 4567</p>
+        </div>
+
+        <div>
+          <span class="badge badge-red">CPR Status: Not for CPR</span>
+          <span class="badge badge-red">Hospital Transfer: Not for transfer in case of adverse event</span>
+          <span class="badge badge-orange">High Risk Resident</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="actions">
+      <button onclick="toggleHandover()">Toggle Staff Handover Notes</button>
+      <button onclick="window.print()">Print Profile</button>
+      <div class="last-updated" id="lastUpdated"></div>
+    </div>
+
+    <div class="handover" id="handoverNotes">
+      <strong>Staff Handover Notes:</strong>
+      Margaret was unsettled overnight and required reassurance. Continue falls prevention strategies, supervise mobility, encourage fluids, and monitor sleep pattern.
+    </div>
+
+    <main class="grid">
+      <section class="card critical">
+        <h2>🚨 Medication Allergies</h2>
+        <ul>
+          <li>Penicillin</li>
+          <li>Morphine</li>
+          <li>Sulfa medications</li>
+        </ul>
+      </section>
+
+      <section class="card warning">
+        <h2>⚠️ Food Allergies</h2>
+        <ul>
+          <li>Peanuts</li>
+          <li>Shellfish</li>
+          <li>Lactose intolerance</li>
+        </ul>
+      </section>
+
+      <section class="card warning">
+        <h2>🔶 High Risk Status</h2>
+        <p><strong>High Risk Status:</strong> Yes</p>
+        <p><strong>Reason:</strong> High falls risk, physical behaviour, wandering risk, and requires close supervision.</p>
+      </section>
+
+      <section class="card full-width">
+        <h2>📊 Last 3 Days Summary</h2>
+        <div class="summary-grid">
+          <div class="summary-item">Falls: 1</div>
+          <div class="summary-item">Behaviour incidents: 2</div>
+          <div class="summary-item">Missed meals: 0</div>
+          <div class="summary-item">PRN medication used: 1 time</div>
+          <div class="summary-item">Sleep concern: Yes</div>
+          <div class="summary-item">Fluid intake concern: Mild concern</div>
+        </div>
+      </section>
+
+      <section class="card success">
+        <h2>🍽️ Dietary Information</h2>
+        <p><strong>Diet type:</strong> Soft and bite-sized diet</p>
+        <p><strong>Fluid consistency:</strong> Mildly thick fluids</p>
+        <p><strong>Assistance:</strong> Requires full assistance with meals</p>
+        <p><strong>Preference:</strong> Tea, porridge, vegetable soup, soft desserts</p>
+        <p><strong>Dislikes:</strong> Spicy food, cold meals, strong-smelling food</p>
+      </section>
+
+      <section class="card critical">
+        <h2>🔥 Evacuation Status</h2>
+        <p><strong>Evacuation Status:</strong> Fully dependent</p>
+        <p><strong>Mobility:</strong> Wheelchair required</p>
+        <p><strong>Fire evacuation support:</strong> Requires two staff assistance</p>
+        <p><strong>Transfer method:</strong> Mobile chair / wheelchair required</p>
+      </section>
+
+      <section class="card">
+        <h2>☎️ Family and Contacts</h2>
+        <p><strong>Daughter:</strong> Emily Johnson</p>
+        <p><strong>Contact:</strong> 0400 123 456</p>
+        <p><strong>Relationship:</strong> Primary contact / enduring guardian</p>
+        <br>
+        <p><strong>Son:</strong> Michael Johnson</p>
+        <p><strong>Contact:</strong> 0400 654 321</p>
+        <p><strong>Relationship:</strong> Secondary contact</p>
+      </section>
+
+      <section class="card full-width">
+        <h2>💙 About the Resident</h2>
+        <p>
+          Margaret is a former school teacher who enjoys gardening, classical music, knitting, and family visits.
+          She likes morning tea and quiet conversations. She prefers female staff for personal care, becomes anxious
+          in noisy environments, and responds well to calm reassurance and one-step instructions.
+        </p>
+      </section>
+
+      <section class="card full-width">
+        <h2>👩‍⚕️ Care Team</h2>
+        <div class="summary-grid">
+          <div class="summary-item">Registered Nurse: Sarah Williams</div>
+          <div class="summary-item">Care Partner: Priya Singh</div>
+          <div class="summary-item">Lifestyle Coordinator: Olivia Brown</div>
+          <div class="summary-item">GP: Dr James Carter</div>
+          <div class="summary-item">Dietitian: Emma Wilson</div>
+          <div class="summary-item">Physiotherapist: Daniel Lee</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      This is a fictional demonstration profile only. Do not use real resident or patient information.
+    </footer>
+  </div>
+
+  <script>
+    function toggleHandover() {
+      const notes = document.getElementById("handoverNotes");
+      notes.style.display = notes.style.display === "block" ? "none" : "block";
+    }
+
+    const now = new Date();
+    document.getElementById("lastUpdated").textContent =
+      "Last updated: " + now.toLocaleString("en-AU");
+  </script>
+</body>
+</html>
